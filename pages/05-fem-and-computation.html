@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FEM &amp; Computation — SE Showcase</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <script src="../js/nav.js"></script>
+  <main class="page">
+    <h1>Computation &amp; Finite Element Analysis</h1>
+    <p class="hook">Modern structural engineering is computational. The hand calculation for a simple beam becomes a matrix equation with millions of unknowns when the structure is complex. That's where FEM comes in.</p>
+
+    <h2>What is the Finite Element Method?</h2>
+    <p>FEM divides a complex structure into small, simple elements — triangles, quads, beam elements — where the governing equations can be solved exactly. Global behaviour emerges from assembling thousands of local solutions.</p>
+    <p>Every element contributes a local stiffness matrix <strong>k</strong>. Assembled, they form the global stiffness <strong>K</strong>. Solving <strong>Ku = f</strong> gives displacements everywhere, from which stresses and strains follow directly.</p>
+
+    <h2>What engineers compute with FEM</h2>
+    <div class="cards">
+      <div class="card"><h3>Static analysis</h3><p><strong>Ku = f</strong> → displacements and stresses under gravity, imposed loads, temperature.</p></div>
+      <div class="card"><h3>Modal analysis</h3><p><strong>(K − ω²M)φ = 0</strong> → natural frequencies and mode shapes of the structure.</p></div>
+      <div class="card"><h3>Dynamic / seismic</h3><p><strong>Mü + Cú + Ku = f(t)</strong> → time-history response to earthquakes or wind gusts.</p></div>
+      <div class="card"><h3>Buckling</h3><p><strong>(K + λK<sub>G</sub>)φ = 0</strong> → critical load factors for instability of slender members.</p></div>
+    </div>
+
+    <h2>Natural frequency — try it yourself</h2>
+    <p>The simplest dynamic model: one mass on one spring (SDOF). Every real structure has natural frequencies — if external loading matches one, resonance and failure can follow. The Tacoma Narrows Bridge collapsed in 1940 because wind-induced vortex shedding matched its torsional natural frequency.</p>
+
+    <div class="calc-box">
+      <h3>🔧 Single-DOF Natural Frequency</h3>
+      <div class="calc-row">
+        <div>
+          <label>Mass m (kg)</label>
+          <input type="number" id="f-m" value="1000" min="1" step="100">
+        </div>
+        <div>
+          <label>Stiffness k (kN/m)</label>
+          <input type="number" id="f-k" value="500" min="1" step="10">
+        </div>
+      </div>
+      <button class="calc-btn" id="f-calc">Calculate &amp; Animate</button>
+      <div class="calc-result" id="f-result" style="display:none">
+        Natural frequency: <span class="big" id="f-freq"></span> Hz
+        &nbsp;|&nbsp; Period T = <span id="f-period" style="color:var(--blue); font-weight:600;"></span> s
+      </div>
+      <canvas id="f-canvas" height="190" style="background:var(--surface2); margin-top:1rem; border-radius:4px; display:none;"></canvas>
+    </div>
+
+    <h2>Software used by structural engineers</h2>
+    <table>
+      <tr><th>Software</th><th>Primary use</th></tr>
+      <tr><td>COMSOL Multiphysics</td><td>Research FEM, multiphysics coupling, acoustic metamaterials, custom physics</td></tr>
+      <tr><td>SAP2000 / ETABS</td><td>Building and bridge structural analysis, seismic design</td></tr>
+      <tr><td>ANSYS / Abaqus</td><td>Advanced nonlinear, fatigue, crash, and contact simulation</td></tr>
+      <tr><td>Python (NumPy / SciPy)</td><td>Custom analysis, parametric studies, research, optimisation</td></tr>
+      <tr><td>MATLAB</td><td>Signal processing, vibration analysis, control systems for smart structures</td></tr>
+    </table>
+
+    <div class="go-deeper">
+      📓 <a href="../notebooks/03_natural_frequencies.ipynb">Modal analysis notebook — SDOF and 2DOF systems →</a>
+    </div>
+  </main>
+
+  <script type="module">
+    import { naturalFrequency, animateModeShape } from '../js/calculators/frequency.js';
+    document.getElementById('f-calc').addEventListener('click', () => {
+      const m = +document.getElementById('f-m').value;
+      const k = +document.getElementById('f-k').value * 1000;
+      const f = naturalFrequency({ m, k });
+      document.getElementById('f-freq').textContent = f.toFixed(3);
+      document.getElementById('f-period').textContent = (1 / f).toFixed(3);
+      document.getElementById('f-result').style.display = 'block';
+      const canvas = document.getElementById('f-canvas');
+      canvas.style.display = 'block';
+      canvas.width = canvas.offsetWidth || 420;
+      animateModeShape(canvas, f);
+    });
+  </script>
+</body>
+</html>

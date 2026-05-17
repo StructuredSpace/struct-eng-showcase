@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loads &amp; Forces — SE Showcase</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .load-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr)); gap: 1rem; margin: 1.5rem 0; }
+    .load-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; text-align: center; }
+    .load-card svg { display: block; margin: 0 auto 0.6rem; }
+    .load-card h4 { color: var(--blue); margin-bottom: 0.3rem; font-size: 0.95rem; }
+    .load-card p  { font-size: 0.8rem; color: var(--muted); }
+    .formula { font-family: monospace; background: var(--surface2); padding: 0.8rem 1rem;
+               border-radius: var(--radius); color: var(--amber); margin: 0.5rem 0 1rem; font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+  <script src="../js/nav.js"></script>
+  <main class="page">
+    <h1>Loads &amp; Forces</h1>
+    <p class="hook">A structure doesn't just sit there. Every second it is attacked by gravity, wind, temperature, vibration, and sometimes the ground itself moving beneath it. Structural engineers quantify every one of these threats.</p>
+
+    <h2>Types of loads</h2>
+    <div class="load-grid">
+      <div class="load-card">
+        <svg width="80" height="80" id="svg-dead"></svg>
+        <h4>Dead Load G</h4>
+        <p>Permanent weight of the structure itself — beams, slabs, cladding. Always present.</p>
+      </div>
+      <div class="load-card">
+        <svg width="80" height="80" id="svg-live"></svg>
+        <h4>Live Load Q</h4>
+        <p>People, furniture, vehicles. Moves and varies. Codes specify minimums (e.g. 2.5 kN/m²).</p>
+      </div>
+      <div class="load-card">
+        <svg width="80" height="80" id="svg-wind"></svg>
+        <h4>Wind Load W</h4>
+        <p>Dynamic pressure on surfaces. Increases with height. Critical for tall buildings and long bridges.</p>
+      </div>
+      <div class="load-card">
+        <svg width="80" height="80" id="svg-seismic"></svg>
+        <h4>Seismic Load E</h4>
+        <p>Ground acceleration transmitted to the structure. Depends on location, soil type, and natural frequency.</p>
+      </div>
+    </div>
+
+    <h2>Load combinations (Eurocode)</h2>
+    <p>Engineers never design for a single load in isolation. Codes define combinations that account for simultaneous action and partial safety factors:</p>
+    <div class="formula">E_d = 1.35·G_k + 1.5·Q_k</div>
+    <div class="formula">E_d = 1.35·G_k + 1.5·Q_k + 0.9·W_k &nbsp; (with wind)</div>
+    <p>The partial factors (1.35, 1.5) account for material and load uncertainty, ensuring an adequate safety margin against failure.</p>
+
+    <h2>How loads flow through a structure</h2>
+    <p>Loads travel a hierarchy from where they are applied down to the soil:</p>
+    <ul>
+      <li><strong>Floor slab</strong> — collects area loads and spans to beams</li>
+      <li><strong>Secondary beams</strong> — receive slab loads, span to primary beams</li>
+      <li><strong>Primary beams / girders</strong> — transfer to columns</li>
+      <li><strong>Columns / walls</strong> — carry vertical loads to foundations</li>
+      <li><strong>Foundations</strong> — distribute loads to the soil</li>
+    </ul>
+    <p>Understanding this <em>load path</em> is the foundation of structural design. A missing link in the path means collapse.</p>
+
+    <h2>Dynamic loads</h2>
+    <p>Wind and earthquakes are not static — they fluctuate with time. If their frequency matches the structure's natural frequency, resonance amplifies the response dramatically. Tuned mass dampers (like those in the Taipei 101) counteract this by adding a secondary oscillator out of phase.</p>
+
+    <div class="go-deeper">
+      📓 <a href="../notebooks/01_beam_deflection.ipynb">See how loads produce bending moments — beam notebook →</a>
+    </div>
+  </main>
+  <script src="../js/animations/loads-anim.js"></script>
+</body>
+</html>

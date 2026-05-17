@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Materials — SE Showcase</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <script src="../js/nav.js"></script>
+  <main class="page">
+    <h1>Structural Materials</h1>
+    <p class="hook">The material is not an afterthought. It shapes the form, cost, sustainability, and failure mode of every structure. Choosing wrong is not just expensive — it can be fatal.</p>
+
+    <h2>Properties comparison</h2>
+    <table>
+      <tr><th>Material</th><th>E (GPa)</th><th>Strength (MPa)</th><th>Density (kg/m³)</th><th>Best for</th></tr>
+      <tr><td>Structural steel S355</td><td>200</td><td>355 (yield)</td><td>7 850</td><td>Long spans, high-rise frames, bridges</td></tr>
+      <tr><td>Reinforced concrete C30</td><td>30</td><td>30 (comp.)</td><td>2 400</td><td>Slabs, foundations, columns, cores</td></tr>
+      <tr><td>Glulam timber GL28</td><td>12</td><td>28 (bending)</td><td>500</td><td>Low-rise, sustainable builds, mass timber</td></tr>
+      <tr><td>Aluminium 6061-T6</td><td>70</td><td>270 (yield)</td><td>2 700</td><td>Façades, lightweight roofs, aerospace</td></tr>
+      <tr><td>CFRP (unidirectional)</td><td>150–300</td><td>1 500+ (tens.)</td><td>1 600</td><td>Strengthening, special structures</td></tr>
+    </table>
+
+    <h2>How structural materials fail</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Steel — buckling</h3>
+        <p>Slender members in compression lose stability before reaching yield stress. Euler critical load: P<sub>cr</sub> = π²EI/L²</p>
+      </div>
+      <div class="card">
+        <h3>Concrete — crushing &amp; cracking</h3>
+        <p>Brittle in tension (must be reinforced). Fails in compression by crushing of the cement matrix at the neutral axis.</p>
+      </div>
+      <div class="card">
+        <h3>Timber — splitting &amp; creep</h3>
+        <p>Anisotropic — very weak perpendicular to grain. Long-term creep under sustained load is a critical design consideration.</p>
+      </div>
+      <div class="card">
+        <h3>All materials — fatigue</h3>
+        <p>Repeated loading below yield causes slow crack growth and sudden brittle failure. Critical in bridges, crane girders, and offshore structures.</p>
+      </div>
+    </div>
+
+    <h2>The specific strength advantage</h2>
+    <p>Specific strength (strength ÷ density) determines how efficiently a material carries load per unit weight. CFRP has roughly 5× the specific strength of steel — which is why it dominates aerospace and is entering structural engineering for strengthening and special applications.</p>
+
+    <h2>The sustainability shift</h2>
+    <p>Concrete production accounts for ~8% of global CO₂ emissions. The field is actively shifting:</p>
+    <ul>
+      <li><strong>Mass timber (CLT, glulam)</strong> — sequesters carbon, fast to erect, architecturally expressive</li>
+      <li><strong>Low-carbon concrete</strong> — supplementary cementitious materials (fly ash, GGBS) replacing Portland cement</li>
+      <li><strong>Topology-optimised steel</strong> — computational design removes material from where it is not needed</li>
+      <li><strong>Engineered metamaterials</strong> — periodic microstructures that achieve extraordinary dynamic properties with minimal material</li>
+    </ul>
+
+    <div class="go-deeper">
+      📓 <a href="../notebooks/02_truss_analysis.ipynb">See how material choice (EA) changes truss member forces →</a>
+    </div>
+  </main>
+</body>
+</html>

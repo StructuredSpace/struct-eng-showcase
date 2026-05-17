@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Frontier: Metamaterials — SE Showcase</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .unit-cell-row { display: flex; align-items: center; gap: 3px; margin: 0.8rem 0; flex-wrap: wrap; }
+    .uc { width: 38px; height: 38px; border-radius: 4px; display: flex; align-items: center;
+          justify-content: center; font-size: 0.75rem; font-weight: 700; font-family: monospace; }
+    .uc.heavy { background: rgba(59,130,246,0.30); border: 1px solid var(--blue); color: var(--blue); }
+    .uc.light  { background: rgba(245,158,11,0.18); border: 1px solid var(--amber); color: var(--amber); }
+    .spring { color: var(--muted); font-size: 1rem; padding: 0 2px; }
+    .formula { font-family: monospace; background: var(--surface2); padding: 0.7rem 1rem;
+               border-radius: var(--radius); color: var(--amber); margin: 0.5rem 0; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <script src="../js/nav.js"></script>
+  <main class="page">
+    <h1>The Frontier: Acoustic Metamaterials</h1>
+    <p class="hook">What if you could design a material that completely blocks a chosen frequency of vibration — the way a filter blocks a radio frequency? That is exactly what phononic metamaterials do. And it is the subject of active structural engineering research.</p>
+
+    <div class="highlight-box">
+      <span class="badge badge-blue">Research area</span>
+      <span class="badge badge-amber" style="margin-left:0.5rem;">Master's Thesis — TU Dortmund</span>
+      <p style="margin-top:0.8rem; color:var(--muted);">This chapter describes research into phononic metamaterials for structural vibration and acoustic isolation conducted as part of a Master's thesis at TU Dortmund. The interactive calculator below is based on the same physics used in COMSOL Multiphysics simulations.</p>
+    </div>
+
+    <h2>What is a phononic metamaterial?</h2>
+    <p>A <strong>metamaterial</strong> is an engineered structure whose properties come from its geometry, not just its base material. Phononic metamaterials are periodic structures — repeated unit cells — that interact with elastic waves (sound, vibration) in extraordinary ways.</p>
+    <p>The key phenomenon: <strong>bandgaps</strong> — frequency ranges where elastic waves simply cannot propagate through the structure. A floor slab designed with a bandgap at 20 Hz will not transmit 20 Hz vibrations, no matter how hard it is excited.</p>
+
+    <h2>The diatomic chain: where bandgaps come from</h2>
+    <p>The simplest model: a 1D chain of masses connected by springs. If all masses are equal, waves travel freely at all frequencies. If masses alternate between heavy (M) and light (m), something remarkable happens — a bandgap opens between two branches of the dispersion relation.</p>
+
+    <div class="unit-cell-row">
+      <div class="uc heavy">M</div><div class="spring">⟿</div>
+      <div class="uc light">m</div><div class="spring">⟿</div>
+      <div class="uc heavy">M</div><div class="spring">⟿</div>
+      <div class="uc light">m</div><div class="spring">⟿</div>
+      <div class="uc heavy">M</div><div class="spring">⟿</div>
+      <div class="uc light">m</div>
+    </div>
+
+    <p>The dispersion relation (two branches, wavenumber q from 0 to π/a):</p>
+    <div class="formula">ω²± = (k/Mm) · [ (M+m) ± √((M+m)² − 4Mm·sin²(qa/2)) ]</div>
+    <p>The bandgap opens between the top of the <span style="color:var(--blue)">acoustic branch</span> and the bottom of the <span style="color:var(--amber)">optic branch</span> at the Brillouin zone boundary:</p>
+    <div class="formula">ω_gap ∈ [ √(2k/M), √(2k/m) ] &nbsp;&nbsp; (when M ≥ m)</div>
+
+    <h2>Interactive bandgap calculator</h2>
+    <p>Drag the mass ratio slider and watch the bandgap open in real time. The red shaded region is forbidden — no wave propagation. Heavier contrast between masses → wider gap.</p>
+
+    <div class="calc-box">
+      <h3>🔧 Phononic Dispersion Diagram</h3>
+      <div class="calc-row">
+        <div>
+          <label>Mass ratio M/m: <strong id="ratio-label" style="color:var(--amber)">3.0</strong></label>
+          <input type="range" id="bg-ratio" min="1.05" max="10" step="0.05" value="3">
+        </div>
+        <div>
+          <label>Spring constant k (normalised): <strong id="k-label" style="color:var(--blue)">1.0</strong></label>
+          <input type="range" id="bg-k" min="0.5" max="4" step="0.1" value="1">
+        </div>
+      </div>
+      <canvas id="bg-canvas" height="250" style="background:var(--surface2); border-radius:4px;"></canvas>
+      <div class="calc-result" id="bg-result">
+        Bandgap: <span id="bg-lower" style="color:var(--tension); font-weight:700;"></span>
+        → <span id="bg-upper" style="color:var(--tension); font-weight:700;"></span> rad/s
+        &nbsp;|&nbsp; Width: <span id="bg-width" style="color:var(--green); font-weight:700;"></span> rad/s
+      </div>
+    </div>
+
+    <h2>From theory to real structures</h2>
+    <p>Real phononic metamaterials use 2D and 3D engineered unit cells to achieve bandgaps in the audible and structural frequency range (1 Hz – 10 kHz). Geometries studied in the thesis include:</p>
+    <ul>
+      <li><strong>Swiss-cross inclusions</strong> — heavy inclusions in a softer matrix, locally resonant</li>
+      <li><strong>Labyrinthine channels</strong> — folded acoustic paths that slow wave speed dramatically</li>
+      <li><strong>Plate-with-stubs</strong> — resonating stubs on a thin plate create guided-wave bandgaps</li>
+    </ul>
+
+    <h2>Why this matters for structural engineering</h2>
+    <ul>
+      <li><strong>Vibration isolation</strong> — machine foundations, MRI rooms, precision instrument floors</li>
+      <li><strong>Noise barriers</strong> — walls and panels that block specific frequencies without mass</li>
+      <li><strong>Seismic shielding</strong> — periodic pile arrays redirecting seismic waves around buildings</li>
+      <li><strong>Adaptive structures</strong> — tunable metamaterials that shift their bandgap under mechanical or thermal control</li>
+    </ul>
+
+    <div class="go-deeper">
+      📓 <a href="../notebooks/04_phononic_bandgap.ipynb">Phononic bandgap simulation notebook (launch on Binder) →</a>
+    </div>
+  </main>
+
+  <script type="module">
+    import { drawDispersion, bandgapEdges } from '../js/calculators/bandgap.js';
+
+    const canvas      = document.getElementById('bg-canvas');
+    const ratioSlider = document.getElementById('bg-ratio');
+    const kSlider     = document.getElementById('bg-k');
+
+    function update() {
+      const ratio = +ratioSlider.value;
+      const k     = +kSlider.value;
+      document.getElementById('ratio-label').textContent = ratio.toFixed(2);
+      document.getElementById('k-label').textContent     = k.toFixed(1);
+      canvas.width = canvas.offsetWidth || 700;
+      drawDispersion(canvas, { ratio, k });
+      const { lower, upper } = bandgapEdges({ k, M: ratio, m: 1 });
+      document.getElementById('bg-lower').textContent = lower.toFixed(3);
+      document.getElementById('bg-upper').textContent = upper.toFixed(3);
+      document.getElementById('bg-width').textContent = (upper - lower).toFixed(3);
+    }
+
+    ratioSlider.addEventListener('input', update);
+    kSlider.addEventListener('input', update);
+    window.addEventListener('load', update);
+  </script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SE Showcase — Structural Engineers Build the World</title>
+  <meta name="description" content="Explore what structural engineers do, how we design the built world, and the cutting-edge research shaping its future.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <script src="js/nav.js"></script>
+
+  <section class="hero">
+    <h1>We <span>build</span><br>the world.</h1>
+    <p>Structural engineers keep bridges standing, skyscrapers upright, and concert halls quiet.<br>Here's how — and why it matters.</p>
+
+    <svg class="hero-svg" id="bridge-svg" viewBox="0 0 700 200" xmlns="http://www.w3.org/2000/svg">
+      <rect x="50" y="140" width="600" height="8" fill="#1e293b" rx="2"/>
+      <rect x="200" y="58" width="12" height="90" fill="#334155"/>
+      <rect x="488" y="58" width="12" height="90" fill="#334155"/>
+      <path d="M50,140 Q206,52 350,78 Q494,52 650,140" fill="none" stroke="#3b82f6" stroke-width="3"/>
+      <g id="hangers" stroke="#3b82f6" stroke-width="1.5" opacity="0.6">
+        <line x1="120" y1="112" x2="120" y2="140"/>
+        <line x1="170" y1="94"  x2="170" y2="140"/>
+        <line x1="240" y1="78"  x2="240" y2="140"/>
+        <line x1="350" y1="78"  x2="350" y2="140"/>
+        <line x1="460" y1="78"  x2="460" y2="140"/>
+        <line x1="530" y1="94"  x2="530" y2="140"/>
+        <line x1="580" y1="112" x2="580" y2="140"/>
+      </g>
+      <g>
+        <line x1="350" y1="28" x2="350" y2="68" stroke="#f59e0b" stroke-width="2.5"
+          marker-end="url(#arr)"/>
+        <text x="358" y="24" fill="#f59e0b" font-size="11" font-family="monospace">P</text>
+      </g>
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="5" refY="10"
+          markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 0 L 10 0 L 5 10 z" fill="#f59e0b"/>
+        </marker>
+      </defs>
+    </svg>
+
+    <div class="cards" style="max-width:720px; width:100%;">
+      <a class="card" href="pages/01-what-we-do.html">
+        <h3>I'm curious</h3>
+        <p>What do structural engineers actually do? Start here — no background needed.</p>
+      </a>
+      <a class="card" href="pages/03-beams-and-trusses.html">
+        <h3>I'm studying SE</h3>
+        <p>Jump straight to beam calculators, truss analyzers, and Jupyter notebooks.</p>
+      </a>
+      <a class="card" href="pages/06-frontier-metamaterials.html">
+        <h3>I'm hiring</h3>
+        <p>See advanced research in phononic metamaterials and computational FEM.</p>
+      </a>
+    </div>
+  </section>
+
+  <script src="js/animations/bridge-hero.js"></script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beams &amp; Trusses — SE Showcase</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <script src="../js/nav.js"></script>
+  <main class="page">
+    <h1>Beams &amp; Trusses</h1>
+    <p class="hook">The beam and the truss are the two foundational structural elements. Nearly every structure you can see is built from variations of these two ideas.</p>
+
+    <h2>Beams: load-carrying through bending</h2>
+    <p>A beam carries transverse loads through bending and shear. The two key results engineers need are the <strong>maximum deflection</strong> (serviceability — does it feel safe?) and the <strong>bending moment diagram</strong> (strength — where is material most stressed?).</p>
+
+    <div class="calc-box">
+      <h3>🔧 Beam Deflection Calculator</h3>
+      <div class="calc-row">
+        <div>
+          <label>Support condition</label>
+          <select id="b-support">
+            <option value="ss">Simply supported</option>
+            <option value="cantilever">Cantilever</option>
+          </select>
+        </div>
+        <div>
+          <label>Load type</label>
+          <select id="b-load">
+            <option value="point-center">Point load at centre / tip</option>
+            <option value="udl">Uniform distributed load (UDL)</option>
+          </select>
+        </div>
+        <div>
+          <label>Span L (m)</label>
+          <input type="number" id="b-L" value="5" min="0.5" max="50" step="0.5">
+        </div>
+        <div>
+          <label>Load P / w (kN or kN/m)</label>
+          <input type="number" id="b-P" value="10" min="0.1" step="0.5">
+        </div>
+        <div>
+          <label>Material</label>
+          <select id="b-mat">
+            <option value="200e9">Steel (E = 200 GPa)</option>
+            <option value="30e9">Concrete (E = 30 GPa)</option>
+            <option value="12e9">Timber (E = 12 GPa)</option>
+          </select>
+        </div>
+        <div>
+          <label>Section width b (mm)</label>
+          <input type="number" id="b-b" value="200" min="10" step="10">
+        </div>
+        <div>
+          <label>Section height h (mm)</label>
+          <input type="number" id="b-h" value="500" min="10" step="10">
+        </div>
+      </div>
+      <button class="calc-btn" id="b-calc">Calculate</button>
+      <div class="calc-result" id="b-result" style="display:none">
+        Max deflection: <span class="big" id="b-defl"></span> mm
+        <span style="font-size:0.8rem; margin-left:1rem;">I = <span id="b-I"></span> × 10⁻⁶ m⁴</span>
+      </div>
+      <canvas id="b-canvas" height="160" style="display:none; background:var(--surface2);"></canvas>
+    </div>
+
+    <h2>Trusses: efficiency through triangulation</h2>
+    <p>A truss carries loads through axial forces only — pure tension and compression, no bending. This makes trusses extremely material-efficient over long spans. The trade-off: every member matters, and the geometry must be triangulated to be stable.</p>
+
+    <div class="calc-box">
+      <h3>🔧 Truss Analyzer</h3>
+      <div class="calc-row">
+        <div>
+          <label>Topology</label>
+          <select id="t-preset">
+            <option value="triangle">Simple Triangle</option>
+            <option value="pratt">Pratt Truss (4 panels)</option>
+            <option value="warren">Warren Truss (4 panels)</option>
+          </select>
+        </div>
+        <div>
+          <label>Point load at mid-span (kN)</label>
+          <input type="number" id="t-load" value="50" min="1" step="5">
+        </div>
+      </div>
+      <button class="calc-btn" id="t-calc">Analyze</button>
+      <canvas id="t-canvas" height="210" style="background:var(--surface2); margin-top:1rem; border-radius:4px;"></canvas>
+      <p style="font-size:0.8rem; color:var(--muted); margin-top:0.5rem;">
+        Red = tension &nbsp;|&nbsp; Blue = compression &nbsp;|&nbsp; Line thickness ∝ force magnitude &nbsp;|&nbsp; Numbers in kN
+      </p>
+    </div>
+
+    <div class="go-deeper">
+      📓 <a href="../notebooks/01_beam_deflection.ipynb">Beam deflection notebook →</a>
+      &emsp;
+      <a href="../notebooks/02_truss_analysis.ipynb">Truss analysis notebook →</a>
+    </div>
+  </main>
+
+  <script type="module">
+    import { beamDeflection, bendingMomentDiagram, drawBMD } from '../js/calculators/beam.js';
+    import { solveTruss, PRESETS, drawTruss } from '../js/calculators/truss.js';
+
+    // ── BEAM ──
+    document.getElementById('b-calc').addEventListener('click', () => {
+      const L  = +document.getElementById('b-L').value;
+      const P  = +document.getElementById('b-P').value * 1000;
+      const E  = +document.getElementById('b-mat').value;
+      const b  = +document.getElementById('b-b').value / 1000;
+      const h  = +document.getElementById('b-h').value / 1000;
+      const I  = b * h ** 3 / 12;
+      const support = document.getElementById('b-support').value;
+      const loadType = document.getElementById('b-load').value === 'point-center'
+        ? (support === 'cantilever' ? 'point-tip' : 'point-center') : 'udl';
+
+      const delta = beamDeflection({ L, P, E, I, support, load: loadType });
+      document.getElementById('b-defl').textContent = (delta * 1000).toFixed(3);
+      document.getElementById('b-I').textContent = (I * 1e6).toFixed(2);
+      document.getElementById('b-result').style.display = 'block';
+
+      const canvas = document.getElementById('b-canvas');
+      canvas.style.display = 'block';
+      canvas.width = canvas.offsetWidth || 700;
+      drawBMD(canvas, bendingMomentDiagram({ L, P, support, load: loadType, n: 80 }));
+    });
+
+    // ── TRUSS ──
+    const tCanvas = document.getElementById('t-canvas');
+    function runTruss() {
+      const preset   = PRESETS[document.getElementById('t-preset').value];
+      const loadN    = +document.getElementById('t-load').value * 1000;
+      const topNodes = preset.nodes.reduce((a, nd, i) => nd[1] > 0 ? [...a, i] : a, []);
+      const midIdx   = topNodes[Math.floor(topNodes.length / 2)];
+      const { memberForces } = solveTruss({ ...preset, forces: { [midIdx]: [0, -loadN] } });
+      tCanvas.width  = tCanvas.offsetWidth || 700;
+      drawTruss(tCanvas, { nodes: preset.nodes, members: preset.members, memberForces });
+    }
+    document.getElementById('t-calc').addEventListener('click', runTruss);
+    window.addEventListener('load', runTruss);
+  </script>
+</body>
+</html>
